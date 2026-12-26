@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tidpunkten — hem.loc.cc</title>
+  <meta name="theme-color" content="#1A212A" />
+  <style>
+    :root {
+      --bg-deep: #12171E;
+      --bg-iris: #1A212A;
+      --accent-erik: #481C17;
+      --accent-erik-glow: #7A2E26;
+      --text-main: #E6E8EC;
+      --text-dim: #7F8A9A;
+      --text-faint: #4A5566;
+      --hairline: rgba(230, 232, 236, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(72, 28, 23, 0.28), transparent 46%),
+        radial-gradient(circle at 80% 78%, rgba(26, 33, 42, 0.9), transparent 55%),
+        linear-gradient(160deg, var(--bg-iris) 0%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid var(--hairline);
+      background: rgba(18, 23, 30, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 2rem;
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.55rem;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+    }
+
+    .domain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: lowercase;
+    }
+
+    .clocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .clock-card {
+      padding: 1.25rem 1.15rem;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: rgba(26, 33, 42, 0.42);
+    }
+
+    .clock-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clock-offset {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      color: var(--text-faint);
+    }
+
+    .clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .clock-date {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .counter-block {
+      text-align: center;
+      padding: 1.4rem 1rem;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 1.85rem;
+    }
+
+    .counter-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.55rem;
+    }
+
+    .counter-days {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+    }
+
+    .counter-days span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-left: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .counter-sub {
+      margin-top: 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+    }
+
+    .constellation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      transition: background 0.25s ease;
+    }
+
+    .pair:hover {
+      background: rgba(230, 232, 236, 0.03);
+    }
+
+    .pixel {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pixel-erik {
+      background: var(--accent-erik);
+      border: 1px solid rgba(190, 95, 85, 0.55);
+      box-shadow: 0 0 14px rgba(122, 46, 38, 0.75);
+    }
+
+    .pixel-iris {
+      background: var(--bg-iris);
+      border: 1px solid rgba(160, 180, 205, 0.5);
+      box-shadow: 0 0 14px rgba(120, 145, 175, 0.35);
+    }
+
+    .pair:hover .pixel-erik {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(150, 58, 48, 0.95);
+    }
+
+    .pair:hover .pixel-iris {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(160, 185, 215, 0.6);
+    }
+
+    .tether {
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(160, 180, 205, 0.4), rgba(190, 95, 85, 0.55));
+      position: relative;
+      animation: pulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+
+    .whisper {
+      min-height: 1.4rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      text-align: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .hex-row {
+      display: flex;
+      gap: 1.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--text-faint);
+    }
+
+    @media (max-width: 520px) {
+      .frame {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+      .clocks {
+        grid-template-columns: 1fr;
+      }
+      .clock-time {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="top-bar">
+      <h1 class="title">tidpunkten</h1>
+      <span class="domain">hem.loc.cc</span>
+    </header>
+
+    <section class="clocks" aria-label="Dual timezone clocks">
+      <div class="clock-card">
+        <div class="clock-label">
+          <span>Uppsala</span>
+          <span class="clock-offset" id="se-tz">CET</span>
+        </div>
+        <div class="clock-time" id="se-time">--:--:--</div>
+        <div class="clock-date" id="se-date">----</div>
+      </div>
+
+      <div class="clock-card">
+        <div class="clock-label">
+          <span>East</span>
+          <span class="clock-offset" id="hk-tz">UTC+8</span>
+        </div>
+        <div class="clock-time" id="hk-time">--:--:--</div>
+        <div class="clock-date" id="hk-date">----</div>
+      </div>
+    </section>
+
+    <section class="counter-block" aria-label="Elapsed days">
+      <div class="counter-kicker">since 2025 · 02 · 16</div>
+      <div class="counter-days"><b id="days-num">---</b><span>days</span></div>
+      <div class="counter-sub" id="days-sub">--h --m --s</div>
+    </section>
+
+    <section class="constellation">
+      <div class="pair" id="pixel-pair" role="button" tabindex="0" aria-label="Toggle note">
+        <div class="pixel pixel-iris" title="#1A212A"></div>
+        <div class="tether"></div>
+        <div class="pixel pixel-erik" title="#481C17"></div>
+      </div>
+      <div class="hex-row">
+        <span>#1A212A</span>
+        <span>·</span>
+        <span>#481C17</span>
+      </div>
+      <p class="whisper" id="whisper">Tidpunkten stannar här.</p>
+    </section>
+  </main>
+
+  <script>
+    const START_UTC = Date.UTC(2025, 1, 16, 0, 0, 0);
+
+    const NOTES = [
+      "Tidpunkten stannar här.",
+      "Två pixlar i samma mörker.",
+      "Bron är öppen året runt.",
+      "Samma riktning, varje gång.",
+      "Välkommen hem."
+    ];
+    let noteIdx = 0;
+
+    function formatZone(now, timeZone) {
+      const timeFmt = new Intl.DateTimeFormat("sv-SE", {
+        timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const dateFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+      const tzFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        timeZoneName: "short"
+      });
+      const tzPart = tzFmt.formatToParts(now).find(p => p.type === "timeZoneName");
+      return {
+        time: timeFmt.format(now),
+        date: dateFmt.format(now),
+        tz: tzPart ? tzPart.value : ""
+      };
+    }
+
+    function tick() {
+      const now = new Date();
+      const se = formatZone(now, "Europe/Stockholm");
+      const hk = formatZone(now, "Asia/Hong_Kong");
+
+      document.getElementById("se-time").textContent = se.time;
+      document.getElementById("se-date").textContent = se.date;
+      document.getElementById("se-tz").textContent = se.tz || "CET";
+
+      document.getElementById("hk-time").textContent = hk.time;
+      document.getElementById("hk-date").textContent = hk.date;
+      document.getElementById("hk-tz").textContent = "UTC+8";
+
+      const diffSec = Math.max(0, Math.floor((now.getTime() - START_UTC) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hrs = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(diffSec % 60).padStart(2, "0");
+
+      document.getElementById("days-num").textContent = days;
+      document.getElementById("days-sub").textContent = `${hrs}h ${mins}m ${secs}s`;
+    }
+
+    const pair = document.getElementById("pixel-pair");
+    const whisper = document.getElementById("whisper");
+
+    function cycleNote() {
+      noteIdx = (noteIdx + 1) % NOTES.length;
+      whisper.style.opacity = "0";
+      setTimeout(() => {
+        whisper.textContent = NOTES[noteIdx];
+        whisper.style.opacity = "1";
+      }, 220);
+    }
+
+    pair.addEventListener("click", cycleNote);
+    pair.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        cycleNote();
+      }
+    });
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
