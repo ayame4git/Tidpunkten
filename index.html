@@ -333,87 +333,40 @@
       <div class="counter-sub" id="days-sub">--h --m --s</div>
     </section>
 
-    <section class="raven-stage" aria-label="Raven walking along A, B, C">
-      <svg class="raven-svg" viewBox="0 0 460 92" role="img" aria-label="A raven with a stethoscope walking between A, B, and C and resting by a stone at A">
+    <section class="raven-stage" aria-label="Pixel raven walking along A, B, C">
+      <svg class="raven-svg" viewBox="0 0 460 88" shape-rendering="crispEdges" role="img" aria-label="A pixel-art raven wearing a stethoscope walking between A, B, and C and resting facing a little stone at A">
         <!-- Subtle ground path -->
-        <line x1="24" y1="74" x2="436" y2="74" stroke="rgba(230, 232, 236, 0.1)" stroke-width="1" />
+        <line x1="24" y1="74" x2="436" y2="74" stroke="rgba(230, 232, 236, 0.12)" stroke-width="1" />
 
         <!-- Subtle A / B / C waypoint markers -->
-        <circle cx="94" cy="74" r="1.8" fill="rgba(168, 64, 53, 0.55)" />
-        <circle cx="236" cy="74" r="1.5" fill="rgba(230, 232, 236, 0.2)" />
-        <circle cx="384" cy="74" r="1.5" fill="rgba(230, 232, 236, 0.2)" />
+        <rect x="103" y="73" width="3" height="3" fill="rgba(168, 64, 53, 0.55)" />
+        <rect x="242" y="73" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
+        <rect x="382" y="73" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
 
-        <!-- Point A: Little stone -->
-        <g id="stone-a">
-          <ellipse cx="55" cy="75.2" rx="18" ry="2.6" fill="rgba(0, 0, 0, 0.42)" />
-          <path d="M 38,74 C 37,65 44,58 54,58 C 63,58 69,63 70,74 Z" fill="#283240" stroke="#46566B" stroke-width="1" />
-          <path d="M 43,66 C 45,62 50,60 56,60" fill="none" stroke="#6E829C" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
-          <path d="M 70,74 C 70,70.5 74,69.5 77,71.2 C 79,72.2 79,74 79,74 Z" fill="#202834" stroke="#3B495C" stroke-width="0.8" />
-        </g>
+        <!-- Point A: Tiny glistening stone (50% size) -->
+        <g id="px-stone" transform="translate(58, 74)"></g>
 
-        <!-- Raven (origin at feet x=0, y=0; translated to ground y=74) -->
-        <g id="raven" transform="translate(94, 74)">
-          <ellipse id="raven-shadow" cx="0" cy="1.2" rx="15" ry="2.4" fill="rgba(0, 0, 0, 0.38)" />
+        <!-- Pixel Raven (origin at feet center x=0, y=0; translated to ground y=74) -->
+        <g id="raven" transform="translate(104, 74)">
+          <rect id="raven-shadow" x="-15" y="0" width="30" height="2" fill="rgba(0, 0, 0, 0.4)" />
           <g id="raven-flip" transform="scale(1, 1)">
-            <!-- Legs -->
-            <g id="raven-legs">
-              <g id="raven-leg-b" transform="translate(-3, -13)">
-                <path d="M 0,0 L -1,8 L 2,13 M -1,8 L -4,13 M -1,8 L 5,13" fill="none" stroke="#5A687B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-              <g id="raven-leg-f" transform="translate(3, -13)">
-                <path d="M 0,0 L 1,8 L 4,13 M 1,8 L -2,13 M 1,8 L 6,13" fill="none" stroke="#7A899E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-            </g>
-
-            <!-- Body -->
+            <g id="px-legs-idle"></g>
+            <g id="px-legs-s1" opacity="0"></g>
+            <g id="px-legs-s2" opacity="0"></g>
             <g id="raven-body" transform="translate(0, 0)">
-              <!-- Wedge tail -->
-              <path d="M -12,-18 L -32,-11 L -30,-15.5 L -21,-21.5 Z" fill="#0D1218" stroke="#2D3A4C" stroke-width="1" stroke-linejoin="round" />
-              <!-- Torso -->
-              <path d="M -16,-18 C -14,-28 -3,-33 8,-31 C 15,-29 18,-23 15,-16 C 11,-11 -5,-10 -16,-18 Z" fill="#111720" stroke="#38485E" stroke-width="1.1" />
-              <!-- Folded wing -->
-              <path d="M -13,-19 C -7,-27 4,-28 9,-22 C 6,-16 -4,-14 -14,-15 Z" fill="#18212E" stroke="#42556E" stroke-width="0.9" />
-              <path d="M -8,-19 Q 0,-21 5,-19" fill="none" stroke="#304056" stroke-width="0.85" stroke-linecap="round" />
-
-              <!-- Head & Beak -->
-              <g id="raven-head" transform="translate(10, -29)">
-                <path d="M -6,0 C -5,-8 0,-14 6,-13 C 11,-12 13,-8 12,-3 C 11,1 6,4 0,3 Z" fill="#111720" stroke="#38485E" stroke-width="1.1" />
-                <!-- Sturdy raven beak -->
-                <path d="M 11,-9 C 17,-9 22,-7 24,-4 C 20,-4 15,-4 11,-5 Z" fill="#4E5C70" stroke="#8596AD" stroke-width="0.75" stroke-linejoin="round" />
-                <path d="M 11,-5 L 21,-4 C 18,-2 14,-2 11,-3 Z" fill="#323D4D" />
-                <!-- Open eye -->
-                <g id="raven-eye-open">
-                  <circle cx="7.5" cy="-7.5" r="2.2" fill="#DCE3EC" />
-                  <circle cx="8.1" cy="-7.5" r="1.2" fill="#0B0F14" />
-                  <circle cx="8.5" cy="-8.1" r="0.45" fill="#FFFFFF" />
-                </g>
-                <!-- Squinting resting eye -->
-                <g id="raven-eye-squint" opacity="0">
-                  <path d="M 5.1,-7.2 Q 7.6,-5.1 10.1,-7.2" fill="none" stroke="#C2CFE0" stroke-width="1.35" stroke-linecap="round" />
-                </g>
-              </g>
-
-              <!-- Stethoscope around neck -->
-              <g id="raven-steth" transform="translate(11, -28)">
-                <!-- Earpiece tucked at nape -->
-                <path d="M -5.5,-1 L -8,-4" fill="none" stroke="#B6C2D2" stroke-width="1.1" stroke-linecap="round" />
-                <circle cx="-8.4" cy="-4.5" r="1.1" fill="#E6E8EC" />
-                <!-- Wine-red tubing around neck -->
-                <path d="M -5,-0.5 C -3,3.5 4,3.5 7,-0.5" fill="none" stroke="#9E3B30" stroke-width="2.1" stroke-linecap="round" />
-                <!-- Dangling chestpiece -->
-                <g id="raven-steth-drop" transform="translate(4, 2)">
-                  <path d="M 0,0 C 3,4 3,9 1,13" fill="none" stroke="#9E3B30" stroke-width="1.8" stroke-linecap="round" />
-                  <circle cx="1" cy="14" r="3.1" fill="#1F2733" stroke="#CFD9E5" stroke-width="1.2" />
-                  <circle cx="1" cy="14" r="1.1" fill="#A84035" />
-                </g>
-              </g>
+              <g id="px-body"></g>
+              <g id="px-steth"></g>
+              <!-- Open bright eye -->
+              <rect id="raven-eye-open" x="6" y="-39" width="3" height="3" fill="#E2E8F0" />
+              <!-- Calm squinting eye (thin pixel bar) -->
+              <rect id="raven-eye-squint" x="4.5" y="-37.5" width="6" height="1.5" fill="#B8C6D8" opacity="0" />
             </g>
           </g>
 
           <!-- Soft resting zzz -->
-          <g id="raven-zzz" opacity="0" fill="#7F8A9A" font-family="Georgia, serif" font-style="italic">
-            <text class="z1" x="22" y="-44" font-size="9">z</text>
-            <text class="z2" x="29" y="-51" font-size="7">z</text>
+          <g id="raven-zzz" opacity="0" fill="#7F8A9A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+            <text class="z1" x="-26" y="-40" font-size="9">z</text>
+            <text class="z2" x="-33" y="-48" font-size="7">z</text>
           </g>
         </g>
       </svg>
@@ -519,16 +472,118 @@
     tick();
     setInterval(tick, 1000);
 
-    // Raven A -> B -> C -> B -> A + rest beside stone at A
+    // Pixel Raven A -> B -> C -> B -> A + rest facing stone at A
     (function initRaven() {
+      const NS = "http://www.w3.org/2000/svg";
+      const PX = 3;
+
+      const PAL = {
+        K: "#0C1016",
+        N: "#222D3E",
+        W: "#384962",
+        G: "#556478",
+        L: "#91A2BA",
+        R: "#A83E32",
+        D: "#6E241C",
+        S: "#D4DEE9",
+        M: "#9BA9BC",
+        F: "#728298",
+        f: "#546275",
+      };
+
+      const STONE_PAL = {
+        H: "#D7E0EE",
+        L: "#8A9AB2",
+        S: "#5A6A82",
+        W: "#425064",
+        G: "#303B4C",
+        N: "#242D3A",
+        K: "#1A212C",
+      };
+
+      // 5x3 tiny glistening stone at Point A
+      const STONE_GRID = [
+        ".HL..",
+        "SWWG.",
+        "NNNK.",
+      ];
+
+      // 18x12 raven body (origin col 9, bottom of full 15-row sprite = y 0)
+      const BODY_GRID = [
+        "..........NNN.....",
+        ".........NKKKN....",
+        ".........NKKKNLL..",
+        ".........NKKKGGGG.",
+        ".........NKKNGG...",
+        ".......NNKKKKN....",
+        ".....NNKKKKKKKN...",
+        "....NKKWWWKKKKN...",
+        "...NKKWKWKKKKKN...",
+        "..NKKNWWKKKKKK....",
+        ".NKKN.NKKKKKKN....",
+        "NKKN...NNKKKN.....",
+      ];
+
+      // Stethoscope overlay (wine-red tubing + silver earpieces + round silver chestpiece)
+      const STETH_GRID = [
+        "..................".slice(0, 18),
+        "..................".slice(0, 18),
+        "..................".slice(0, 18),
+        "..................".slice(0, 18),
+        "........SM........",
+        "........DRRRR.....",
+        "............R.....",
+        ".............R....",
+        ".............R....",
+        "............SS....",
+        "............SR....",
+        "..................".slice(0, 18),
+      ];
+
+      // 3 leg frames (rows 12..14 of the 15-row sprite)
+      const LEGS_IDLE = [
+        ".........F..F.....",
+        ".........F..F.....",
+        "........FF.FFF....",
+      ];
+      const LEGS_S1 = [
+        "........f...F.....",
+        ".......f.....F....",
+        "......ff.....FF...",
+      ];
+      const LEGS_S2 = [
+        "..........f.F.....",
+        "...........fF.....",
+        "..........ffFF....",
+      ];
+
+      function drawGrid(target, grid, pal, offsetXCols, startRowFromBottom) {
+        for (let r = 0; r < grid.length; r++) {
+          const row = grid[r];
+          for (let c = 0; c < row.length; c++) {
+            const ch = row[c];
+            if (ch === "." || !pal[ch]) continue;
+            const rect = document.createElementNS(NS, "rect");
+            rect.setAttribute("x", (c - offsetXCols) * PX);
+            rect.setAttribute("y", (r - startRowFromBottom) * PX);
+            rect.setAttribute("width", PX);
+            rect.setAttribute("height", PX);
+            rect.setAttribute("fill", pal[ch]);
+            target.appendChild(rect);
+          }
+        }
+      }
+
+      const stoneEl = document.getElementById("px-stone");
+      const bodyPixels = document.getElementById("px-body");
+      const stethPixels = document.getElementById("px-steth");
+      const legsIdle = document.getElementById("px-legs-idle");
+      const legsS1 = document.getElementById("px-legs-s1");
+      const legsS2 = document.getElementById("px-legs-s2");
+
       const ravenEl = document.getElementById("raven");
       const flipEl = document.getElementById("raven-flip");
       const bodyEl = document.getElementById("raven-body");
-      const headEl = document.getElementById("raven-head");
-      const legsEl = document.getElementById("raven-legs");
-      const legB = document.getElementById("raven-leg-b");
-      const legF = document.getElementById("raven-leg-f");
-      const stethDrop = document.getElementById("raven-steth-drop");
       const eyeOpen = document.getElementById("raven-eye-open");
       const eyeSquint = document.getElementById("raven-eye-squint");
       const zzzEl = document.getElementById("raven-zzz");
@@ -536,21 +591,27 @@
 
       if (!ravenEl) return;
 
-      const X_A = 94;
-      const X_B = 236;
-      const X_C = 384;
+      drawGrid(stoneEl, STONE_GRID, STONE_PAL, 0, 3);
+      drawGrid(bodyPixels, BODY_GRID, PAL, 9, 15);
+      drawGrid(stethPixels, STETH_GRID, PAL, 9, 15);
+      drawGrid(legsIdle, LEGS_IDLE, PAL, 9, 3);
+      drawGrid(legsS1, LEGS_S1, PAL, 9, 3);
+      drawGrid(legsS2, LEGS_S2, PAL, 9, 3);
+
+      const X_A = 104;
+      const X_B = 242;
+      const X_C = 382;
       const Y_GROUND = 74;
 
-      // Timeline phases (ms)
       const PHASES = [
-        { type: "walk",  from: X_A, to: X_B, dir:  1, dur: 4000 },
-        { type: "pause", x: X_B, dir:  1, dur:  850, tilt: -7 },
+        { type: "walk",  from: X_A, to: X_B, dir:  1, dur: 4100 },
+        { type: "pause", x: X_B, dir:  1, dur:  800 },
         { type: "walk",  from: X_B, to: X_C, dir:  1, dur: 4100 },
-        { type: "pause", x: X_C, dir:  1, dur:  900, tilt:  8 },
+        { type: "pause", x: X_C, dir:  1, dur:  900 },
         { type: "walk",  from: X_C, to: X_B, dir: -1, dur: 4100 },
-        { type: "pause", x: X_B, dir: -1, dur:  650, tilt: -5 },
-        { type: "walk",  from: X_B, to: X_A, dir: -1, dur: 4000 },
-        { type: "rest",  x: X_A, dir:  1, dur: 4600 }
+        { type: "pause", x: X_B, dir: -1, dur:  650 },
+        { type: "walk",  from: X_B, to: X_A, dir: -1, dur: 4100 },
+        { type: "rest",  x: X_A, dir: -1, dur: 4800 },
       ];
 
       let phaseIdx = 0;
@@ -558,11 +619,17 @@
       let pokeTimer = 0;
 
       ravenEl.addEventListener("click", () => {
-        pokeTimer = performance.now() + 450;
+        pokeTimer = performance.now() + 360;
       });
 
       function easeInOut(t) {
         return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function setLegFrame(mode) {
+        legsIdle.setAttribute("opacity", mode === "idle" ? "1" : "0");
+        legsS1.setAttribute("opacity", mode === "s1" ? "1" : "0");
+        legsS2.setAttribute("opacity", mode === "s2" ? "1" : "0");
       }
 
       function frame(now) {
@@ -579,42 +646,49 @@
         let x = p.x ?? p.from;
         let dir = p.dir;
         let bodyY = 0;
-        let headRot = 0;
-        let legAngle = 0;
-        let stethRot = 0;
-        let legsOpacity = 1;
+        let stethY = 0;
         let resting = false;
-        let shadowRx = 15;
 
         if (p.type === "walk") {
           const e = easeInOut(t);
           x = p.from + (p.to - p.from) * e;
-          const stride = Math.sin(now * 0.012);
-          legAngle = stride * 24;
-          bodyY = -Math.abs(stride) * 2.2;
-          headRot = Math.sin(now * 0.012 - 0.6) * 4;
-          stethRot = Math.sin(now * 0.012 - 1.0) * 9;
+          const stepIdx = Math.floor(now / 150) % 4;
+          if (stepIdx === 0) {
+            setLegFrame("s1");
+            bodyY = -1.5;
+            stethY = 0.8;
+          } else if (stepIdx === 2) {
+            setLegFrame("s2");
+            bodyY = -1.5;
+            stethY = 0.8;
+          } else {
+            setLegFrame("idle");
+            bodyY = 0;
+            stethY = 0;
+          }
+          shadowEl.setAttribute("x", "-15");
+          shadowEl.setAttribute("width", "30");
         } else if (p.type === "pause") {
-          const look = Math.sin(t * Math.PI);
-          headRot = (p.tilt || 0) * look;
-          stethRot = Math.sin(now * 0.005) * 2;
+          setLegFrame("idle");
+          bodyY = 0;
+          stethY = 0;
         } else if (p.type === "rest") {
           resting = true;
-          // Smooth sit-down at start (0..0.14) and stand-up at end (0.88..1)
-          let sitAmt = 1;
-          if (t < 0.14) {
-            sitAmt = easeInOut(t / 0.14);
-          } else if (t > 0.88) {
-            sitAmt = 1 - easeInOut((t - 0.88) / 0.12);
+          // Sit down facing the little stone at A (dir = -1)
+          const sitting = t > 0.08 && t < 0.9;
+          const eyesClosed = t > 0.14 && t < 0.86;
+          if (sitting) {
+            setLegFrame("none");
+            const breath = Math.sin(now * 0.0026) > 0.4 ? 1 : 0;
+            bodyY = 9 + breath * 0.6;
+            shadowEl.setAttribute("x", "-18");
+            shadowEl.setAttribute("width", "36");
+          } else {
+            setLegFrame("idle");
+            bodyY = 0;
+            shadowEl.setAttribute("x", "-15");
+            shadowEl.setAttribute("width", "30");
           }
-          const breath = Math.sin(now * 0.0028) * 0.85 * sitAmt;
-          bodyY = sitAmt * 7.2 + breath;
-          legsOpacity = Math.max(0.15, 1 - sitAmt * 0.85);
-          headRot = 4 * sitAmt;
-          stethRot = -6 * sitAmt;
-          shadowRx = 15 + sitAmt * 3.5;
-
-          const eyesClosed = t > 0.15 && t < 0.86;
           eyeOpen.setAttribute("opacity", eyesClosed ? "0" : "1");
           eyeSquint.setAttribute("opacity", eyesClosed ? "1" : "0");
           zzzEl.setAttribute("opacity", eyesClosed ? "1" : "0");
@@ -622,8 +696,7 @@
         }
 
         if (!resting) {
-          // Occasional natural blink while awake
-          const blink = (Math.floor(now / 150) % 29) === 0;
+          const blink = (Math.floor(now / 140) % 31) === 0;
           eyeOpen.setAttribute("opacity", blink ? "0" : "1");
           eyeSquint.setAttribute("opacity", blink ? "1" : "0");
           zzzEl.setAttribute("opacity", "0");
@@ -631,19 +704,13 @@
         }
 
         if (now < pokeTimer) {
-          bodyY -= 3.5;
-          headRot -= 12;
+          bodyY -= 4;
         }
 
-        ravenEl.setAttribute("transform", `translate(${x.toFixed(2)}, ${Y_GROUND})`);
+        ravenEl.setAttribute("transform", `translate(${x.toFixed(1)}, ${Y_GROUND})`);
         flipEl.setAttribute("transform", `scale(${dir}, 1)`);
-        bodyEl.setAttribute("transform", `translate(0, ${bodyY.toFixed(2)})`);
-        headEl.setAttribute("transform", `translate(10, -29) rotate(${headRot.toFixed(2)})`);
-        legsEl.setAttribute("opacity", legsOpacity.toFixed(2));
-        legB.setAttribute("transform", `translate(-3, -13) rotate(${(-legAngle).toFixed(2)})`);
-        legF.setAttribute("transform", `translate(3, -13) rotate(${legAngle.toFixed(2)})`);
-        stethDrop.setAttribute("transform", `translate(4, 2) rotate(${stethRot.toFixed(2)})`);
-        shadowEl.setAttribute("rx", shadowRx.toFixed(2));
+        bodyEl.setAttribute("transform", `translate(0, ${bodyY.toFixed(1)})`);
+        stethPixels.setAttribute("transform", `translate(0, ${stethY.toFixed(1)})`);
 
         requestAnimationFrame(frame);
       }
