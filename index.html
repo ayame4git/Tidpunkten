@@ -230,15 +230,80 @@
       user-select: none;
     }
 
-    .raven-svg {
+    .raven-canvas {
+      position: relative;
       width: 100%;
       max-width: 460px;
-      height: auto;
+      aspect-ratio: 460 / 104;
+    }
+
+    .raven-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
       overflow: visible;
     }
 
-    #raven {
+    #raven, #px-stone {
       cursor: pointer;
+    }
+
+    .raven-sprite-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 17.3913%;
+      height: 76.9231%;
+      margin-left: -8.6956%;
+      margin-top: -76.9231%;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: 50% 100%;
+      will-change: transform, left, top;
+    }
+
+    .raven-sprite {
+      width: 100%;
+      height: 100%;
+      background-image: url("./gif/walking_sheet.png");
+      background-repeat: no-repeat;
+      background-size: 400% 100%;
+      background-position: 0% 0%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+    }
+
+    .raven-sprite-zzz {
+      position: absolute;
+      left: 10%;
+      top: 6%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #7F8A9A;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .raven-sprite-zzz .z1 {
+      display: inline-block;
+      font-size: 0.65rem;
+    }
+
+    .raven-sprite-zzz .z2 {
+      display: inline-block;
+      font-size: 0.52rem;
+      margin-left: -2px;
+      transform: translateY(-6px);
+    }
+
+    .raven-sprite-zzz.zzz-active {
+      opacity: 1;
+    }
+
+    .is-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     @keyframes zFloat {
@@ -393,42 +458,54 @@
     </section>
 
     <section class="raven-stage" aria-label="Pixel raven walking along A, B, C">
-      <svg class="raven-svg" viewBox="0 0 460 88" shape-rendering="crispEdges" role="img" aria-label="A pixel-art raven wearing a stethoscope walking between A, B, and C and resting facing a little stone at A">
-        <!-- Subtle ground path -->
-        <line x1="24" y1="74" x2="436" y2="74" stroke="rgba(230, 232, 236, 0.12)" stroke-width="1" />
+      <div class="raven-canvas">
+        <svg class="raven-svg" viewBox="0 0 460 104" shape-rendering="crispEdges" role="img" aria-label="A pixel-art raven walking between A, B, and C and resting facing a little stone at A">
+          <!-- Subtle ground path -->
+          <line x1="24" y1="90" x2="436" y2="90" stroke="rgba(230, 232, 236, 0.12)" stroke-width="1" />
 
-        <!-- Subtle A / B / C waypoint markers -->
-        <rect x="103" y="73" width="3" height="3" fill="rgba(168, 64, 53, 0.55)" />
-        <rect x="242" y="73" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
-        <rect x="382" y="73" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
+          <!-- Subtle A / B / C waypoint markers -->
+          <rect x="103" y="89" width="3" height="3" fill="rgba(168, 64, 53, 0.55)" />
+          <rect x="242" y="89" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
+          <rect x="382" y="89" width="3" height="3" fill="rgba(230, 232, 236, 0.2)" />
 
-        <!-- Point A: Tiny glistening stone (50% size) -->
-        <g id="px-stone" transform="translate(58, 74)"></g>
+          <!-- Point A: Tiny glistening stone (click 5x for classic pixel-bird Easter egg) -->
+          <g id="px-stone" transform="translate(58, 90)">
+            <rect x="-8" y="-16" width="30" height="22" fill="transparent" />
+          </g>
 
-        <!-- Pixel Raven (origin at feet center x=0, y=0; translated to ground y=74) -->
-        <g id="raven" transform="translate(104, 74)">
-          <rect id="raven-shadow" x="-15" y="0" width="30" height="2" fill="rgba(0, 0, 0, 0.4)" />
-          <g id="raven-flip" transform="scale(1, 1)">
-            <g id="px-legs-idle"></g>
-            <g id="px-legs-s1" opacity="0"></g>
-            <g id="px-legs-s2" opacity="0"></g>
-            <g id="raven-body" transform="translate(0, 0)">
-              <g id="px-body"></g>
-              <g id="px-steth"></g>
-              <!-- Open bright eye -->
-              <rect id="raven-eye-open" x="6" y="-39" width="3" height="3" fill="#E2E8F0" />
-              <!-- Calm squinting eye (thin pixel bar) -->
-              <rect id="raven-eye-squint" x="4.5" y="-37.5" width="6" height="1.5" fill="#B8C6D8" opacity="0" />
+          <!-- Legacy v2 Pixel Raven Easter Egg (hidden by default; click stone 5x to toggle) -->
+          <g id="raven" class="is-hidden" transform="translate(104, 90)">
+            <rect id="raven-shadow" x="-15" y="0" width="30" height="2" fill="rgba(0, 0, 0, 0.4)" />
+            <g id="raven-flip" transform="scale(1, 1)">
+              <g id="px-legs-idle"></g>
+              <g id="px-legs-s1" opacity="0"></g>
+              <g id="px-legs-s2" opacity="0"></g>
+              <g id="raven-body" transform="translate(0, 0)">
+                <g id="px-body"></g>
+                <g id="px-steth"></g>
+                <!-- Open bright eye -->
+                <rect id="raven-eye-open" x="6" y="-39" width="3" height="3" fill="#E2E8F0" />
+                <!-- Calm squinting eye (thin pixel bar) -->
+                <rect id="raven-eye-squint" x="4.5" y="-37.5" width="6" height="1.5" fill="#B8C6D8" opacity="0" />
+              </g>
+            </g>
+
+            <!-- Soft resting zzz -->
+            <g id="raven-zzz" opacity="0" fill="#7F8A9A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+              <text class="z1" x="-26" y="-40" font-size="9">z</text>
+              <text class="z2" x="-33" y="-48" font-size="7">z</text>
             </g>
           </g>
+        </svg>
 
-          <!-- Soft resting zzz -->
-          <g id="raven-zzz" opacity="0" fill="#7F8A9A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-            <text class="z1" x="-26" y="-40" font-size="9">z</text>
-            <text class="z2" x="-33" y="-48" font-size="7">z</text>
-          </g>
-        </g>
-      </svg>
+        <!-- Hand-drawn 96x96 Pixel Raven Sprite -->
+        <div id="raven-sprite-wrap" class="raven-sprite-wrap" style="left: 22.6%; top: 86.54%;">
+          <div id="raven-sprite" class="raven-sprite"></div>
+          <div id="raven-sprite-zzz" class="raven-sprite-zzz">
+            <span class="z1">z</span><span class="z2">z</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="constellation">
@@ -767,7 +844,11 @@
       const zzzEl = document.getElementById("raven-zzz");
       const shadowEl = document.getElementById("raven-shadow");
 
-      if (!ravenEl) return;
+      const spriteWrap = document.getElementById("raven-sprite-wrap");
+      const spriteEl = document.getElementById("raven-sprite");
+      const spriteZzz = document.getElementById("raven-sprite-zzz");
+
+      if (!ravenEl || !spriteWrap || !spriteEl) return;
 
       drawGrid(stoneEl, STONE_GRID, STONE_PAL, 0, 3);
       drawGrid(bodyPixels, BODY_GRID, PAL, 9, 15);
@@ -776,10 +857,12 @@
       drawGrid(legsS1, LEGS_S1, PAL, 9, 3);
       drawGrid(legsS2, LEGS_S2, PAL, 9, 3);
 
+      const STAGE_W = 460;
+      const STAGE_H = 104;
       const X_A = 104;
       const X_B = 242;
       const X_C = 382;
-      const Y_GROUND = 74;
+      const Y_GROUND = 90;
 
       const PHASES = [
         { type: "walk",  from: X_A, to: X_B, dir:  1, dur: 4100 },
@@ -795,9 +878,35 @@
       let phaseIdx = 0;
       let phaseStart = performance.now();
       let pokeTimer = 0;
+      let classicMode = false;
+      let stoneClicks = 0;
+      let stoneClickReset = null;
 
-      ravenEl.addEventListener("click", () => {
+      function triggerPoke() {
         pokeTimer = performance.now() + 360;
+      }
+
+      ravenEl.addEventListener("click", triggerPoke);
+      spriteWrap.addEventListener("click", triggerPoke);
+
+      // Easter egg: click the tiny stone 5 times to toggle legacy v2 pixel bird
+      stoneEl.addEventListener("click", () => {
+        stoneClicks++;
+        if (stoneClickReset) clearTimeout(stoneClickReset);
+        stoneClickReset = setTimeout(() => { stoneClicks = 0; }, 2200);
+        if (stoneClicks >= 5) {
+          stoneClicks = 0;
+          classicMode = !classicMode;
+          ravenEl.classList.toggle("is-hidden", !classicMode);
+          spriteWrap.classList.toggle("is-hidden", classicMode);
+          if (whisper) {
+            whisper.style.opacity = "0";
+            setTimeout(() => {
+              whisper.textContent = classicMode ? "En gammal fågel dök upp." : NOTES[noteIdx];
+              whisper.style.opacity = "1";
+            }, 180);
+          }
+        }
       });
 
       function easeInOut(t) {
@@ -808,6 +917,11 @@
         legsIdle.setAttribute("opacity", mode === "idle" ? "1" : "0");
         legsS1.setAttribute("opacity", mode === "s1" ? "1" : "0");
         legsS2.setAttribute("opacity", mode === "s2" ? "1" : "0");
+      }
+
+      function setSpriteFrame(idx) {
+        const pct = (idx / 3) * 100;
+        spriteEl.style.backgroundPosition = `${pct.toFixed(4)}% 0%`;
       }
 
       function frame(now) {
@@ -826,6 +940,10 @@
         let bodyY = 0;
         let stethY = 0;
         let resting = false;
+        let spriteFrameIdx = 2; // standing upright frame
+        let spriteScaleY = 1;
+        let spriteOffsetY = 0;
+        let spriteSleeping = false;
 
         if (p.type === "walk") {
           const e = easeInOut(t);
@@ -844,15 +962,17 @@
             bodyY = 0;
             stethY = 0;
           }
+          // 4-frame hand-drawn walk cycle (~195ms per frame)
+          spriteFrameIdx = Math.floor(now / 195) % 4;
           shadowEl.setAttribute("x", "-15");
           shadowEl.setAttribute("width", "30");
         } else if (p.type === "pause") {
           setLegFrame("idle");
           bodyY = 0;
           stethY = 0;
+          spriteFrameIdx = 2;
         } else if (p.type === "rest") {
           resting = true;
-          // Sit down facing the little stone at A (dir = -1)
           const sitting = t > 0.08 && t < 0.9;
           const eyesClosed = t > 0.14 && t < 0.86;
           if (sitting) {
@@ -861,12 +981,17 @@
             bodyY = 9 + breath * 0.6;
             shadowEl.setAttribute("x", "-18");
             shadowEl.setAttribute("width", "36");
+            spriteFrameIdx = 0;
+            spriteScaleY = 0.94 + breath * 0.02;
+            spriteOffsetY = 2;
           } else {
             setLegFrame("idle");
             bodyY = 0;
             shadowEl.setAttribute("x", "-15");
             shadowEl.setAttribute("width", "30");
+            spriteFrameIdx = 2;
           }
+          spriteSleeping = eyesClosed;
           eyeOpen.setAttribute("opacity", eyesClosed ? "0" : "1");
           eyeSquint.setAttribute("opacity", eyesClosed ? "1" : "0");
           zzzEl.setAttribute("opacity", eyesClosed ? "1" : "0");
@@ -883,12 +1008,24 @@
 
         if (now < pokeTimer) {
           bodyY -= 4;
+          spriteOffsetY -= 6;
         }
 
         ravenEl.setAttribute("transform", `translate(${x.toFixed(1)}, ${Y_GROUND})`);
         flipEl.setAttribute("transform", `scale(${dir}, 1)`);
         bodyEl.setAttribute("transform", `translate(0, ${bodyY.toFixed(1)})`);
         stethPixels.setAttribute("transform", `translate(0, ${stethY.toFixed(1)})`);
+
+        // Update hand-drawn sprite position, facing, and frame
+        setSpriteFrame(spriteFrameIdx);
+        spriteWrap.style.left = `${((x / STAGE_W) * 100).toFixed(3)}%`;
+        spriteWrap.style.top = `${((Y_GROUND / STAGE_H) * 100).toFixed(3)}%`;
+        spriteWrap.style.transform = `translateY(${spriteOffsetY.toFixed(1)}px) scaleX(${dir}) scaleY(${spriteScaleY.toFixed(3)})`;
+        if (spriteZzz) {
+          spriteZzz.classList.toggle("zzz-active", spriteSleeping);
+          // Keep zzz upright even when bird is flipped left
+          spriteZzz.style.transform = `scaleX(${dir})`;
+        }
 
         requestAnimationFrame(frame);
       }
