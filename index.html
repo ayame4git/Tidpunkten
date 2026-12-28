@@ -72,12 +72,65 @@
       color: var(--text-main);
     }
 
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
     .domain {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.78rem;
       letter-spacing: 0.12em;
       color: var(--text-dim);
       text-transform: lowercase;
+    }
+
+    .bgm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(26, 33, 42, 0.55);
+      color: var(--text-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .bgm-btn:hover {
+      border-color: rgba(230, 232, 236, 0.22);
+      color: var(--text-main);
+    }
+
+    .bgm-btn.is-playing {
+      border-color: rgba(190, 95, 85, 0.55);
+      background: rgba(72, 28, 23, 0.38);
+      color: var(--text-main);
+    }
+
+    .bgm-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bgm-btn.is-playing .bgm-dot {
+      background: #C95B4F;
+      box-shadow: 0 0 8px rgba(201, 91, 79, 0.85);
+      animation: bgmPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bgmPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
 
     .clocks {
@@ -304,7 +357,13 @@
   <main class="frame">
     <header class="top-bar">
       <h1 class="title">tidpunkten</h1>
-      <span class="domain">hem.loc.cc</span>
+      <div class="top-meta">
+        <button class="bgm-btn" id="bgm-toggle" type="button" aria-pressed="false" title="Winter Solitude">
+          <span class="bgm-dot" aria-hidden="true"></span>
+          <span id="bgm-label">bgm</span>
+        </button>
+        <span class="domain">hem.loc.cc</span>
+      </div>
     </header>
 
     <section class="clocks" aria-label="Dual timezone clocks">
@@ -471,6 +530,125 @@
 
     tick();
     setInterval(tick, 1000);
+
+    // Seamless BGM loop (Web Audio API with HTMLAudio fallback for file://)
+    (function initBgm() {
+      const BGM_URL = "./Winter%20Solitude_loop.mp3";
+      const TARGET_VOL = 0.42;
+      const btn = document.getElementById("bgm-toggle");
+      const label = document.getElementById("bgm-label");
+      if (!btn || !label) return;
+
+      let ctx = null;
+      let buffer = null;
+      let source = null;
+      let gain = null;
+      let playing = false;
+      let loading = false;
+      let startedAt = 0;
+      let pausedOffset = 0;
+      let fallbackAudio = null;
+
+      function setUi(isPlaying, text) {
+        btn.classList.toggle("is-playing", isPlaying);
+        btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+        label.textContent = text;
+      }
+
+      async function startWebAudio() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) throw new Error("no-webaudio");
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === "suspended") await ctx.resume();
+
+        if (!buffer) {
+          loading = true;
+          setUi(false, "...");
+          const res = await fetch(BGM_URL);
+          if (!res.ok) throw new Error("fetch-failed");
+          const arr = await res.arrayBuffer();
+          buffer = await ctx.decodeAudioData(arr);
+          loading = false;
+        }
+
+        gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(TARGET_VOL, ctx.currentTime + 0.45);
+        gain.connect(ctx.destination);
+
+        source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopStart = 0;
+        source.loopEnd = buffer.duration;
+        source.connect(gain);
+
+        const offset = pausedOffset % buffer.duration;
+        startedAt = ctx.currentTime - offset;
+        source.start(0, offset);
+        playing = true;
+        setUi(true, "on");
+      }
+
+      function stopWebAudio() {
+        if (!ctx || !source || !gain) return;
+        const now = ctx.currentTime;
+        pausedOffset = (now - startedAt) % buffer.duration;
+        const s = source;
+        const g = gain;
+        source = null;
+        gain = null;
+        g.gain.cancelScheduledValues(now);
+        g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+        setTimeout(() => {
+          try { s.stop(); } catch (_) {}
+          try { s.disconnect(); } catch (_) {}
+          try { g.disconnect(); } catch (_) {}
+        }, 320);
+        playing = false;
+        setUi(false, "bgm");
+      }
+
+      function toggleFallback() {
+        if (!fallbackAudio) {
+          fallbackAudio = new Audio(BGM_URL);
+          fallbackAudio.loop = true;
+          fallbackAudio.volume = TARGET_VOL;
+        }
+        if (fallbackAudio.paused) {
+          fallbackAudio.play().then(() => {
+            playing = true;
+            setUi(true, "on");
+          }).catch(() => {
+            playing = false;
+            setUi(false, "bgm");
+          });
+        } else {
+          fallbackAudio.pause();
+          playing = false;
+          setUi(false, "bgm");
+        }
+      }
+
+      btn.addEventListener("click", async () => {
+        if (loading) return;
+        if (fallbackAudio) {
+          toggleFallback();
+          return;
+        }
+        if (playing) {
+          stopWebAudio();
+          return;
+        }
+        try {
+          await startWebAudio();
+        } catch (_) {
+          loading = false;
+          toggleFallback();
+        }
+      });
+    })();
 
     // Pixel Raven A -> B -> C -> B -> A + rest facing stone at A
     (function initRaven() {
