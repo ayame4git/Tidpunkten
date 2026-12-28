@@ -254,8 +254,6 @@
       top: 0;
       width: 16.8152%;
       height: 60.4808%;
-      margin-left: -8.4076%;
-      margin-top: -60.4808%;
       pointer-events: auto;
       cursor: pointer;
       transform-origin: 50% 100%;
@@ -1020,7 +1018,7 @@
         setSpriteFrame(spriteFrameIdx);
         spriteWrap.style.left = `${((x / STAGE_W) * 100).toFixed(3)}%`;
         spriteWrap.style.top = `${((Y_GROUND / STAGE_H) * 100).toFixed(3)}%`;
-        spriteWrap.style.transform = `translateY(${spriteOffsetY.toFixed(1)}px) scaleX(${dir}) scaleY(${spriteScaleY.toFixed(3)})`;
+        spriteWrap.style.transform = `translate(-50%, calc(-100% + ${spriteOffsetY.toFixed(1)}px)) scaleX(${dir}) scaleY(${spriteScaleY.toFixed(3)})`;
         if (spriteZzz) {
           spriteZzz.classList.toggle("zzz-active", spriteSleeping);
           // Keep zzz upright even when bird is flipped left
