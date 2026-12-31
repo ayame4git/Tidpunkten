@@ -880,8 +880,20 @@
       let stoneClicks = 0;
       let stoneClickReset = null;
 
+      const kaaAudios = ["kaa_1.mp3", "kaa_2.mp3", "kaa_3.mp3"].map((src) => {
+        const a = new Audio(src);
+        a.preload = "none";
+        return a;
+      });
+      let lastKaaIdx = -1;
+
       function triggerPoke() {
         pokeTimer = performance.now() + 360;
+        let idx = Math.floor(Math.random() * kaaAudios.length);
+        if (idx === lastKaaIdx) idx = (idx + 1) % kaaAudios.length;
+        lastKaaIdx = idx;
+        kaaAudios.forEach((a) => { a.pause(); a.currentTime = 0; });
+        kaaAudios[idx].play().catch(() => {});
       }
 
       ravenEl.addEventListener("click", triggerPoke);
