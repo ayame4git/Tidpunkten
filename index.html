@@ -888,6 +888,9 @@
       spriteWrap.addEventListener("click", triggerPoke);
 
       // Easter egg: click the tiny stone 5 times to toggle legacy v2 pixel bird
+      const classicBirdVoice = new Audio("vad_gor_du.mp3");
+      classicBirdVoice.preload = "none";
+
       stoneEl.addEventListener("click", () => {
         stoneClicks++;
         if (stoneClickReset) clearTimeout(stoneClickReset);
@@ -897,10 +900,14 @@
           classicMode = !classicMode;
           ravenEl.classList.toggle("is-hidden", !classicMode);
           spriteWrap.classList.toggle("is-hidden", classicMode);
+          if (classicMode) {
+            classicBirdVoice.currentTime = 0;
+            classicBirdVoice.play().catch(() => {});
+          }
           if (whisper) {
             whisper.style.opacity = "0";
             setTimeout(() => {
-              whisper.textContent = classicMode ? "En gammal fågel dök upp." : NOTES[noteIdx];
+              whisper.textContent = classicMode ? "Vad gör du?" : NOTES[noteIdx];
               whisper.style.opacity = "1";
             }, 180);
           }
